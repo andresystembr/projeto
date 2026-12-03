@@ -335,7 +335,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
 
   <div class="secure-line">
     <span>🔒</span>
-    <p>Pagamento seguro via Pix e Mercado Pago</p>
+    <p>Pagamento seguro via Pix e Stripe</p>
   </div>
 
   <div class="social-proof">
@@ -408,7 +408,7 @@ function getAmount() {
 }
 
 // ============================================
-// PIX — via API Mercado Pago
+// PIX — via Stripe
 // ============================================
 async function generatePix() {
   const amount = getAmount();
@@ -430,14 +430,24 @@ async function generatePix() {
 
       const container = document.getElementById('pixQrContainer');
       container.innerHTML = '';
-      new QRCode(container, {
-        text: data.qr_data,
-        width: 220,
-        height: 220,
-        colorDark: '#2B5B59',
-        colorLight: '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M
-      });
+      if (data.qr_image) {
+        const img = document.createElement('img');
+        img.src = data.qr_image;
+        img.width = 220;
+        img.height = 220;
+        img.alt = 'QR Code Pix';
+        img.style.borderRadius = '8px';
+        container.appendChild(img);
+      } else {
+        new QRCode(container, {
+          text: data.qr_data,
+          width: 220,
+          height: 220,
+          colorDark: '#2B5B59',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
 
       document.getElementById('pixResult').style.display = 'block';
       document.getElementById('payButtons').style.display = 'none';
@@ -470,7 +480,7 @@ function closePix() {
 }
 
 // ============================================
-// CARTÃO — Mercado Pago Checkout Pro
+// CARTÃO — Stripe Checkout
 // ============================================
 function payCard() {
   const amount = getAmount();
@@ -492,12 +502,11 @@ function payCard() {
   .finally(() => { btn.disabled = false; btn.innerHTML = '<span>💳</span> Pagar com Cartão'; });
 }
 
-// Status de retorno do Mercado Pago
+// Status de retorno do Stripe
 (function() {
   const status = new URLSearchParams(location.search).get('status');
   if (status === 'approved') setTimeout(() => alert('Obrigado pela doação! Pagamento aprovado.'), 500);
-  else if (status === 'rejected') setTimeout(() => alert('Pagamento não aprovado. Tente novamente.'), 500);
-  else if (status === 'pending') setTimeout(() => alert('Pagamento pendente. Confirmação em breve.'), 500);
+  else if (status === 'rejected') setTimeout(() => alert('Pagamento cancelado. Tente novamente se desejar.'), 500);
 })();
 </script>
 

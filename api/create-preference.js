@@ -1,39 +1,56 @@
 const https = require('https');
 
-function mpRequest(method, path, body, accessToken) {
-  const data = body ? JSON.stringify(body) : '';
+function flattenParams(obj, prefix) {
+  const result = {};
+  for (const key of Object.keys(obj)) {
+    const fullKey = prefix ? prefix + '[' + key + ']' : key;
+    const val = obj[key];
+    if (Array.isArray(val)) {
+      val.forEach((item, i) => {
+        if (typeof item === 'object' && item !== null) {
+          Object.assign(result, flattenParams(item, fullKey + '[' + i + ']'));
+        } else {
+          result[fullKey + '[' + i + ']'] = item;
+        }
+      });
+    } else if (typeof val === 'object' && val !== null) {
+      Object.assign(result, flattenParams(val, fullKey));
+    } else {
+      result[fullKey] = String(val);
+    }
+  }
+  return result;
+}
+
+function stripeRequest(method, path, params, secretKey) {
+  const flat = params ? flattenParams(params) : {};
+  const encoded = Object.keys(flat).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(flat[k])).join('&');
   return new Promise((resolve, reject) => {
     const options = {
-      hostname: 'api.mercadopago.com',
-      path,
+      hostname: 'api.stripe.com',
+      path: '/v1' + path,
       method,
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${accessToken}`
+        'Authorization': 'Bearer ' + secretKey,
+        'Content-Type': 'application/x-www-form-urlencoded'
       }
     };
-    if (method !== 'GET') {
-      options.headers['X-Idempotency-Key'] = 'patas-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-    }
-    if (data && method !== 'GET') {
-      options.headers['Content-Length'] = Buffer.byteLength(data);
+    if (encoded && method !== 'GET') {
+      options.headers['Content-Length'] = Buffer.byteLength(encoded);
     }
     const req = https.request(options, (res) => {
-      let responseBody = '';
-      res.on('data', chunk => responseBody += chunk);
+      let body = '';
+      res.on('data', chunk => body += chunk);
       res.on('end', () => {
-        try { resolve({ status: res.statusCode, data: JSON.parse(responseBody) }); }
-        catch (e) { resolve({ status: res.statusCode, data: { raw: responseBody } }); }
+        try { resolve({ status: res.statusCode, data: JSON.parse(body) }); }
+        catch (e) { resolve({ status: res.statusCode, data: { raw: body } }); }
       });
     });
     req.on('error', reject);
-    if (data && method !== 'GET') req.write(data);
+    if (encoded && method !== 'GET') req.write(encoded);
     req.end();
   });
 }
-
-const STORE_EXTERNAL_ID = 'patassegurasonline01';
-const POS_EXTERNAL_ID = 'patasseguraspos01';
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -43,114 +60,75 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const accessToken = process.env.MP_ACCESS_TOKEN;
-  if (!accessToken) return res.status(500).json({ error: 'MP_ACCESS_TOKEN não configurado' });
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+  if (!secretKey) return res.status(500).json({ error: 'STRIPE_SECRET_KEY não configurado' });
 
   const { amount, method } = req.body;
   if (!amount || amount <= 0) return res.status(400).json({ error: 'Valor inválido' });
 
+  const amountCents = Math.round(Number(amount) * 100);
   const siteUrl = req.headers.origin || 'https://projeto-patas-seguras.online';
 
   try {
     if (method === 'pix') {
-      const userResp = await mpRequest('GET', '/users/me', null, accessToken);
-      if (!userResp.data.id) {
-        return res.status(400).json({ error: 'Erro ao obter dados da conta' });
-      }
-      const userId = userResp.data.id;
+      const piResp = await stripeRequest('POST', '/payment_intents', {
+        amount: amountCents,
+        currency: 'brl',
+        payment_method_types: ['pix'],
+        confirm: 'true',
+        payment_method_data: { type: 'pix' }
+      }, secretKey);
 
-      let storeId;
-      const storeResp = await mpRequest('POST', '/users/' + userId + '/stores', {
-        name: 'Projeto Patas Seguras',
-        external_id: STORE_EXTERNAL_ID,
-        location: {
-          street_name: 'Avenida Paulista',
-          street_number: '1000',
-          city_name: 'São Paulo',
-          state_name: 'São Paulo',
-          latitude: -23.5614,
-          longitude: -46.6558
-        }
-      }, accessToken);
+      const pi = piResp.data;
 
-      if (storeResp.data.id) {
-        storeId = storeResp.data.id;
-      } else {
-        const storesListResp = await mpRequest('GET', '/users/' + userId + '/stores/search?external_id=' + STORE_EXTERNAL_ID, null, accessToken);
-        if (storesListResp.data.results && storesListResp.data.results.length > 0) {
-          storeId = storesListResp.data.results[0].id;
-        } else if (storesListResp.data.id) {
-          storeId = storesListResp.data.id;
-        }
+      if (pi.error) {
+        return res.status(400).json({ error: pi.error.message || 'Erro ao criar pagamento Pix' });
       }
 
-      if (!storeId) {
-        return res.status(400).json({ error: 'Erro ao criar loja' });
-      }
-
-      const posResp = await mpRequest('POST', '/pos', {
-        name: 'Doacoes Online',
-        external_id: POS_EXTERNAL_ID,
-        store_id: Number(storeId),
-        fixed_amount: false,
-        category: 5611203
-      }, accessToken);
-
-      const qrResp = await mpRequest('PUT',
-        '/instore/orders/qr/seller/collectors/' + userId + '/pos/' + POS_EXTERNAL_ID + '/qrs',
-        {
-          external_reference: 'doacao-' + Date.now(),
-          title: 'Doacao - Projeto Patas Seguras',
-          description: 'Doacao de R$ ' + Number(amount).toFixed(2),
-          total_amount: Number(amount),
-          items: [{
-            title: 'Doacao - Projeto Patas Seguras',
-            unit_price: Number(amount),
-            quantity: 1,
-            unit_measure: 'unit',
-            total_amount: Number(amount)
-          }]
-        }, accessToken);
-
-      if (qrResp.data.qr_data) {
+      const pixAction = pi.next_action && pi.next_action.pix_display_qr_code;
+      if (pixAction) {
         return res.status(200).json({
           type: 'pix',
-          qr_data: qrResp.data.qr_data,
-          in_store_order_id: qrResp.data.in_store_order_id
+          qr_data: pixAction.data,
+          qr_image: pixAction.image_url_png,
+          expires_at: pixAction.expires_at,
+          hosted_url: pixAction.hosted_instructions_url
         });
       }
 
-      return res.status(400).json({ error: 'Erro ao gerar QR Code' });
+      return res.status(400).json({ error: 'Erro ao gerar QR Code Pix' });
     }
 
-    // Cartão: Checkout Pro
-    const prefResp = await mpRequest('POST', '/checkout/preferences', {
-      items: [{
-        title: 'Doação - Projeto Patas Seguras',
-        description: 'Doação de R$ ' + Number(amount).toFixed(2),
-        quantity: 1,
-        currency_id: 'BRL',
-        unit_price: Number(amount)
+    // Cartão: Stripe Checkout Session
+    const sessionResp = await stripeRequest('POST', '/checkout/sessions', {
+      mode: 'payment',
+      line_items: [{
+        price_data: {
+          currency: 'brl',
+          product_data: {
+            name: 'Doação - Projeto Patas Seguras',
+            description: 'Doação de R$ ' + Number(amount).toFixed(2)
+          },
+          unit_amount: amountCents
+        },
+        quantity: 1
       }],
-      payment_methods: {
-        excluded_payment_methods: [{ id: 'pix' }],
-        excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }],
-        installments: 12
-      },
-      back_urls: {
-        success: siteUrl + '?status=approved',
-        failure: siteUrl + '?status=rejected',
-        pending: siteUrl + '?status=pending'
-      },
-      auto_return: 'approved',
-      statement_descriptor: 'PATAS SEGURAS'
-    }, accessToken);
+      payment_method_types: ['card'],
+      success_url: siteUrl + '?status=approved',
+      cancel_url: siteUrl + '?status=rejected'
+    }, secretKey);
 
-    if (prefResp.data.init_point) {
-      return res.status(200).json({ type: 'card', init_point: prefResp.data.init_point });
+    const session = sessionResp.data;
+
+    if (session.error) {
+      return res.status(400).json({ error: session.error.message || 'Erro ao criar checkout' });
     }
 
-    return res.status(400).json({ error: prefResp.data.message || 'Erro ao criar checkout' });
+    if (session.url) {
+      return res.status(200).json({ type: 'card', init_point: session.url });
+    }
+
+    return res.status(400).json({ error: 'Erro ao criar sessão de checkout' });
   } catch (e) {
     return res.status(500).json({ error: 'Erro de conexão: ' + e.message });
   }
