@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;font-family:'Inter',sans-serif;background:linear-gradient(145deg,#1a3a38 0%,#2B5B59 50%,#3a7a77 100%);color:#fff;overflow:hidden;position:relative}
+.top-bar{padding:50px 60px 0;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:48px;height:48px}
+.logo span{font-weight:900;font-size:24px;color:#fff}
+.tag{background:#E58B3F;color:#fff;font-weight:800;font-size:16px;padding:8px 20px;border-radius:20px;letter-spacing:1px}
+.main{position:absolute;top:140px;left:60px;right:60px;text-align:center}
+.icon-row{font-size:60px;margin-bottom:16px;display:flex;justify-content:center;gap:12px}
+.headline{font-size:48px;font-weight:900;line-height:1.2;margin-bottom:20px}
+.headline span{color:#E58B3F}
+.divider{width:80px;height:5px;background:#E58B3F;border-radius:3px;margin:0 auto 20px}
+.desc{font-size:24px;font-weight:600;line-height:1.5;color:rgba(255,255,255,0.85);margin-bottom:30px;padding:0 30px}
+.site-box{background:rgba(255,255,255,0.12);border-radius:20px;padding:28px 36px;display:inline-block;backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,0.2);margin-bottom:28px}
+.site-url{font-size:28px;font-weight:900;color:#fff;letter-spacing:0.5px}
+.methods{display:flex;justify-content:center;gap:20px;margin-bottom:20px}
+.method{background:rgba(255,255,255,0.1);border-radius:16px;padding:20px 32px;text-align:center;border:1px solid rgba(255,255,255,0.1)}
+.method-icon{font-size:36px;margin-bottom:6px}
+.method-text{font-size:18px;font-weight:800;color:rgba(255,255,255,0.9)}
+.cta-btn{background:#E58B3F;color:#fff;font-weight:900;font-size:24px;padding:20px 60px;border-radius:14px;display:inline-block;letter-spacing:1px;margin-top:10px}
+.bottom{position:absolute;bottom:40px;left:60px;right:60px;display:flex;align-items:center;justify-content:space-between}
+.bottom-left{display:flex;align-items:center;gap:10px}
+.bottom-left svg{width:32px;height:32px}
+.bottom-left span{font-weight:800;font-size:18px;color:rgba(255,255,255,0.7)}
+.bottom-right{font-size:18px;font-weight:800;color:#E58B3F}
+.secure{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px}
+.secure-text{font-size:17px;font-weight:700;color:rgba(255,255,255,0.5)}
+</style></head><body>
+<div class="top-bar">
+  <div class="logo">
+    <svg viewBox="0 0 60 62" fill="none"><circle cx="21" cy="9" r="7" fill="white" opacity="0.95"/><circle cx="39" cy="9" r="7" fill="white" opacity="0.95"/><circle cx="9" cy="23" r="5.5" fill="white" opacity="0.95"/><circle cx="51" cy="23" r="5.5" fill="white" opacity="0.95"/><path d="M30 56 C21 54, 12 47, 12 38 C12 32, 16 28, 21 30 C25 31.5, 27 29, 30 29 C33 29, 35 31.5, 39 30 C44 28, 48 32, 48 38 C48 47, 39 54, 30 56Z" fill="white" opacity="0.95"/><path d="M30 50 C30 50, 21.5 42.5, 21.5 37.5 C21.5 34, 24.5 32, 27 34.5 L30 38 L33 34.5 C35.5 32, 38.5 34, 38.5 37.5 C38.5 42.5, 30 50, 30 50Z" fill="#E58B3F"/></svg>
+    <span>Patas Seguras</span>
+  </div>
+  <div class="tag">NOVIDADE</div>
+</div>
+<div class="main">
+  <div class="icon-row">🐾 🌐 💚</div>
+  <h1 class="headline">Nosso site de <span>doacoes</span> esta no ar!</h1>
+  <div class="divider"></div>
+  <p class="desc">Contribua para a protecao animal de forma rapida e segura. Cada doacao ajuda a salvar vidas.</p>
+  <div class="site-box">
+    <p class="site-url">projeto-patas-seguras.online</p>
+  </div>
+  <div class="methods">
+    <div class="method"><div class="method-icon">📱</div><div class="method-text">Pix</div></div>
+    <div class="method"><div class="method-icon">💳</div><div class="method-text">Cartao</div></div>
+    <div class="method"><div class="method-icon">🔒</div><div class="method-text">Seguro</div></div>
+  </div>
+  <div class="cta-btn">ACESSE E DOE</div>
+  <div class="secure"><span class="secure-text">Pagamento seguro via Stripe</span></div>
+</div>
+<div class="bottom">
+  <div class="bottom-left">
+    <svg viewBox="0 0 60 62" fill="none"><circle cx="21" cy="9" r="7" fill="white" opacity="0.6"/><circle cx="39" cy="9" r="7" fill="white" opacity="0.6"/><circle cx="9" cy="23" r="5.5" fill="white" opacity="0.6"/><circle cx="51" cy="23" r="5.5" fill="white" opacity="0.6"/><path d="M30 56 C21 54, 12 47, 12 38 C12 32, 16 28, 21 30 C25 31.5, 27 29, 30 29 C33 29, 35 31.5, 39 30 C44 28, 48 32, 48 38 C48 47, 39 54, 30 56Z" fill="white" opacity="0.6"/><path d="M30 50 C30 50, 21.5 42.5, 21.5 37.5 C21.5 34, 24.5 32, 27 34.5 L30 38 L33 34.5 C35.5 32, 38.5 34, 38.5 37.5 C38.5 42.5, 30 50, 30 50Z" fill="#E58B3F" opacity="0.6"/></svg>
+    <span>Projeto Patas Seguras</span>
+  </div>
+  <div class="bottom-right">Link na bio</div>
+</div>
+</body></html>
