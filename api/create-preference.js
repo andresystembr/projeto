@@ -74,9 +74,9 @@ module.exports = async function handler(req, res) {
       const piResp = await stripeRequest('POST', '/payment_intents', {
         amount: amountCents,
         currency: 'brl',
-        payment_method_types: ['pix'],
-        confirm: 'true',
-        payment_method_data: { type: 'pix' }
+        automatic_payment_methods: { enabled: 'true', allow_redirects: 'never' },
+        payment_method_data: { type: 'pix' },
+        confirm: 'true'
       }, secretKey);
 
       const pi = piResp.data;
@@ -113,7 +113,6 @@ module.exports = async function handler(req, res) {
         },
         quantity: 1
       }],
-      payment_method_types: ['card'],
       success_url: siteUrl + '?status=approved',
       cancel_url: siteUrl + '?status=rejected'
     }, secretKey);
