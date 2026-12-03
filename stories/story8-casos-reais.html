@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;font-family:'Inter',sans-serif;background:linear-gradient(165deg,#2D1B0E 0%,#5C3A1E 40%,#8B5E3C 100%);color:#fff;overflow:hidden;position:relative}
+.top-bar{padding:60px 60px 0;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:44px;height:44px}
+.logo span{font-weight:900;font-size:22px;color:#fff}
+.tag{background:rgba(229,139,63,0.9);color:#fff;font-weight:800;font-size:16px;padding:8px 20px;border-radius:20px;letter-spacing:1px}
+.main{position:absolute;top:200px;left:60px;right:60px}
+.icon-big{font-size:100px;margin-bottom:20px;text-align:center}
+.headline{font-size:50px;font-weight:900;line-height:1.15;margin-bottom:30px;text-align:center}
+.headline span{color:#F0A964}
+.divider{width:100px;height:6px;background:#F0A964;border-radius:3px;margin:0 auto 30px}
+.desc{font-size:26px;font-weight:600;line-height:1.6;color:rgba(255,255,255,0.85);text-align:center;margin-bottom:40px}
+.case{background:rgba(255,255,255,0.1);border-radius:24px;padding:36px;margin-bottom:20px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1)}
+.case-header{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.case-icon{font-size:40px}
+.case-name{font-size:30px;font-weight:900;color:#F0A964}
+.case-year{font-size:18px;font-weight:700;color:rgba(255,255,255,0.5);margin-left:auto}
+.case-desc{font-size:22px;font-weight:600;color:rgba(255,255,255,0.85);line-height:1.5;margin-bottom:14px}
+.case-result{background:rgba(240,169,100,0.15);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:10px}
+.case-result-icon{font-size:22px}
+.case-result-text{font-size:20px;font-weight:800;color:#F0A964}
+.bottom{position:absolute;bottom:80px;left:60px;right:60px;text-align:center}
+.bottom-line{font-size:22px;font-weight:700;color:rgba(255,255,255,0.5)}
+.bottom-ig{font-size:26px;font-weight:900;color:#F0A964;margin-top:8px}
+.swipe{position:absolute;bottom:180px;left:0;right:0;text-align:center}
+.swipe-text{font-size:20px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:1px}
+</style></head><body>
+<div class="top-bar">
+  <div class="logo">
+    <svg viewBox="0 0 60 62" fill="none"><circle cx="21" cy="9" r="7" fill="white" opacity="0.95"/><circle cx="39" cy="9" r="7" fill="white" opacity="0.95"/><circle cx="9" cy="23" r="5.5" fill="white" opacity="0.95"/><circle cx="51" cy="23" r="5.5" fill="white" opacity="0.95"/><path d="M30 56 C21 54, 12 47, 12 38 C12 32, 16 28, 21 30 C25 31.5, 27 29, 30 29 C33 29, 35 31.5, 39 30 C44 28, 48 32, 48 38 C48 47, 39 54, 30 56Z" fill="white" opacity="0.95"/><path d="M30 50 C30 50, 21.5 42.5, 21.5 37.5 C21.5 34, 24.5 32, 27 34.5 L30 38 L33 34.5 C35.5 32, 38.5 34, 38.5 37.5 C38.5 42.5, 30 50, 30 50Z" fill="#E58B3F"/></svg>
+    <span>Patas Seguras</span>
+  </div>
+  <div class="tag">MEMORIA</div>
+</div>
+<div class="main">
+  <div class="icon-big">🕯️</div>
+  <h1 class="headline">Casos que <span>mudaram a lei</span> no Brasil</h1>
+  <div class="divider"></div>
+  <p class="desc">Historias que geraram mobilizacao nacional e avancos na legislacao.</p>
+  <div class="case">
+    <div class="case-header"><span class="case-icon">🐕</span><span class="case-name">Caso Sansao</span><span class="case-year">MG — 2020</span></div>
+    <p class="case-desc">Pitbull teve as patas traseiras decepadas por vizinho em Confins (MG). O caso gerou comoção nacional.</p>
+    <div class="case-result"><span class="case-result-icon">⚖️</span><span class="case-result-text">Originou a Lei Sansao (14.064/2020)</span></div>
+  </div>
+  <div class="case">
+    <div class="case-header"><span class="case-icon">🐕</span><span class="case-name">Caso Orelha</span><span class="case-year">SC — 2026</span></div>
+    <p class="case-desc">Cao comunitario Orelha foi vitima de violencia em Santa Catarina, gerando debate nacional sobre protecao animal.</p>
+    <div class="case-result"><span class="case-result-icon">🔨</span><span class="case-result-text">Decreto "Justica por Orelha" — multa de ate R$ 1 MI</span></div>
+  </div>
+  <div class="case">
+    <div class="case-header"><span class="case-icon">🐱</span><span class="case-name">Gato Frajola</span><span class="case-year">RJ — 2024</span></div>
+    <p class="case-desc">Gato comunitario foi envenenado no Rio de Janeiro. Moradores se uniram para identificar o responsavel.</p>
+    <div class="case-result"><span class="case-result-icon">📢</span><span class="case-result-text">Reforçou pressao por penas mais duras</span></div>
+  </div>
+</div>
+<div class="swipe"><p class="swipe-text">A LUTA CONTINUA</p></div>
+<div class="bottom">
+  <p class="bottom-line">Conheca a historia, lute pela causa</p>
+  <p class="bottom-ig">@projetopatasseguras</p>
+</div>
+</body></html>
