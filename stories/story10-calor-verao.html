@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;font-family:'Inter',sans-serif;background:linear-gradient(165deg,#7A3B10 0%,#C06014 40%,#E8862A 100%);color:#fff;overflow:hidden;position:relative}
+.top-bar{padding:60px 60px 0;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:44px;height:44px}
+.logo span{font-weight:900;font-size:22px;color:#fff}
+.tag{background:rgba(255,255,255,0.2);color:#fff;font-weight:800;font-size:16px;padding:8px 20px;border-radius:20px;letter-spacing:1px;border:2px solid rgba(255,255,255,0.3)}
+.badge{position:absolute;top:200px;left:60px;background:#E74C3C;color:#fff;font-weight:900;font-size:18px;padding:12px 28px;border-radius:12px;letter-spacing:2px;text-transform:uppercase}
+.main{position:absolute;top:300px;left:60px;right:60px}
+.icon-big{font-size:100px;margin-bottom:20px}
+.headline{font-size:52px;font-weight:900;line-height:1.15;margin-bottom:30px}
+.headline span{color:#FFF3C4}
+.divider{width:100px;height:6px;background:#FFF3C4;border-radius:3px;margin-bottom:30px}
+.desc{font-size:26px;font-weight:600;line-height:1.6;color:rgba(255,255,255,0.9);margin-bottom:36px}
+.tips{display:flex;flex-direction:column;gap:14px}
+.tip{background:rgba(255,255,255,0.12);border-radius:18px;padding:26px 28px;display:flex;align-items:center;gap:18px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1)}
+.tip-icon{font-size:36px;flex-shrink:0}
+.tip-text{font-size:22px;font-weight:700;color:rgba(255,255,255,0.95)}
+.tip-text strong{color:#FFF3C4}
+.warning{background:rgba(231,76,60,0.25);border:2px solid rgba(231,76,60,0.5);border-radius:20px;padding:28px;margin-top:30px;text-align:center}
+.warning-title{font-size:24px;font-weight:900;color:#FFF3C4;margin-bottom:8px}
+.warning-text{font-size:21px;font-weight:700;color:rgba(255,255,255,0.85)}
+.bottom{position:absolute;bottom:80px;left:60px;right:60px;text-align:center}
+.bottom-line{font-size:22px;font-weight:700;color:rgba(255,255,255,0.5)}
+.bottom-ig{font-size:26px;font-weight:900;color:#FFF3C4;margin-top:8px}
+.swipe{position:absolute;bottom:180px;left:0;right:0;text-align:center}
+.swipe-text{font-size:20px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:1px}
+</style></head><body>
+<div class="top-bar">
+  <div class="logo">
+    <svg viewBox="0 0 60 62" fill="none"><circle cx="21" cy="9" r="7" fill="white" opacity="0.95"/><circle cx="39" cy="9" r="7" fill="white" opacity="0.95"/><circle cx="9" cy="23" r="5.5" fill="white" opacity="0.95"/><circle cx="51" cy="23" r="5.5" fill="white" opacity="0.95"/><path d="M30 56 C21 54, 12 47, 12 38 C12 32, 16 28, 21 30 C25 31.5, 27 29, 30 29 C33 29, 35 31.5, 39 30 C44 28, 48 32, 48 38 C48 47, 39 54, 30 56Z" fill="white" opacity="0.95"/><path d="M30 50 C30 50, 21.5 42.5, 21.5 37.5 C21.5 34, 24.5 32, 27 34.5 L30 38 L33 34.5 C35.5 32, 38.5 34, 38.5 37.5 C38.5 42.5, 30 50, 30 50Z" fill="#E58B3F"/></svg>
+    <span>Patas Seguras</span>
+  </div>
+  <div class="tag">CUIDADOS</div>
+</div>
+<div class="badge">ALERTA VERAO</div>
+<div class="main">
+  <div class="icon-big">☀️</div>
+  <h1 class="headline">Calor extremo: proteja seu <span>animal no verao</span></h1>
+  <div class="divider"></div>
+  <p class="desc">As altas temperaturas de dezembro podem ser fatais para caes e gatos. Veja como proteger seu pet:</p>
+  <div class="tips">
+    <div class="tip"><span class="tip-icon">💧</span><span class="tip-text"><strong>Agua fresca</strong> disponivel o dia todo</span></div>
+    <div class="tip"><span class="tip-icon">🏠</span><span class="tip-text"><strong>Sombra</strong> — nunca deixe ao sol direto</span></div>
+    <div class="tip"><span class="tip-icon">🚗</span><span class="tip-text"><strong>Nunca</strong> deixe dentro do carro fechado</span></div>
+    <div class="tip"><span class="tip-icon">🐾</span><span class="tip-text">Evite passeios no <strong>asfalto quente</strong></span></div>
+    <div class="tip"><span class="tip-icon">🕐</span><span class="tip-text">Passeie <strong>antes das 10h ou apos 16h</strong></span></div>
+  </div>
+  <div class="warning">
+    <p class="warning-title">SINAIS DE INSOLACAO</p>
+    <p class="warning-text">Ofegante, baba excessiva, gengivas vermelhas — leve ao veterinario imediatamente</p>
+  </div>
+</div>
+<div class="swipe"><p class="swipe-text">COMPARTILHE E PROTEJA</p></div>
+<div class="bottom">
+  <p class="bottom-line">Cuidar e um ato de amor</p>
+  <p class="bottom-ig">@projetopatasseguras</p>
+</div>
+</body></html>
