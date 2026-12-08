@@ -277,9 +277,9 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
   <!-- AMOUNTS -->
   <p class="amounts-label">Valores sugeridos</p>
   <div class="amounts-grid">
-    <button class="amount-btn active" onclick="selectAmount(9.90, this)">R$ 9,90</button>
+    <button class="amount-btn" onclick="selectAmount(9.90, this)">R$ 9,90</button>
     <button class="amount-btn" onclick="selectAmount(29.90, this)">R$ 29,90</button>
-    <button class="amount-btn" onclick="selectAmount(49.90, this)">R$ 49,90</button>
+    <button class="amount-btn active" onclick="selectAmount(49.90, this)">R$ 49,90</button>
     <button class="amount-btn" onclick="selectAmount(69.90, this)">R$ 69,90</button>
   </div>
   <button class="more-toggle" onclick="toggleMore()">
@@ -306,7 +306,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
   <!-- SELECTED DISPLAY -->
   <div class="selected-display">
     <span class="label">Valor selecionado</span>
-    <span class="value" id="displayAmount">R$ 9,90</span>
+    <span class="value" id="displayAmount">R$ 49,90</span>
   </div>
 
   <!-- PAY BUTTONS -->
@@ -363,7 +363,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
 </footer>
 
 <script>
-let selectedAmount = 9.90;
+let selectedAmount = 49.90;
 let payMethod = 'pix';
 const API_URL = location.origin + '/api/create-preference';
 
@@ -407,7 +407,7 @@ function updateDisplay() {
 
 function getAmount() {
   const custom = parseFloat(document.getElementById('customAmount').value);
-  return (custom > 0) ? custom : (selectedAmount || 9.90);
+  return (custom > 0) ? custom : (selectedAmount || 49.90);
 }
 
 // ============================================
