@@ -146,6 +146,15 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
 .wpp-share-btn:hover{opacity:.85}
 .wpp-share-btn svg{width:20px;height:20px;fill:#fff}
 
+/* FREQUENCY TOGGLE */
+.freq-tabs{display:flex;gap:8px;margin-bottom:20px}
+.freq-tab{flex:1;padding:12px;border-radius:10px;text-align:center;cursor:pointer;font-weight:800;font-size:14px;border:2px solid #e0e0e0;background:var(--white);color:var(--text-light);transition:all .2s;font-family:inherit}
+.freq-tab:hover{border-color:var(--teal)}
+.freq-tab.active{border-color:var(--teal);background:var(--sage-light);color:var(--teal)}
+.freq-monthly.active{border-color:var(--orange);background:#FFF3E0;color:var(--orange)}
+.freq-note{font-size:12px;color:var(--orange);font-weight:700;text-align:center;margin:-12px 0 16px;display:none}
+.freq-note.show{display:block}
+
 /* GUIDES SECTION */
 .guides-section{margin-bottom:36px}
 .guides-section h3{font-weight:900;font-size:20px;color:var(--teal);margin-bottom:16px}
@@ -289,6 +298,21 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
       <div><h4>Como denunciar maus-tratos contra animais</h4><p>Passo a passo completo: sinais, canais de denúncia, o que acontece depois</p></div>
       <span class="arrow">&rarr;</span>
     </a>
+    <a href="/guia/como-adotar-cachorro.html" class="guide-link" style="margin-top:10px">
+      <div class="g-icon">🐾</div>
+      <div><h4>Como adotar um cachorro ou gato</h4><p>Onde encontrar, documentos, preparação do lar e cuidados nas primeiras semanas</p></div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a href="/guia/animal-abandonado-o-que-fazer.html" class="guide-link" style="margin-top:10px">
+      <div class="g-icon">🆘</div>
+      <div><h4>Encontrei um animal abandonado — o que fazer?</h4><p>Primeiros socorros, quem chamar e como encontrar abrigo</p></div>
+      <span class="arrow">&rarr;</span>
+    </a>
+    <a href="/guia/lei-sansao.html" class="guide-link" style="margin-top:10px">
+      <div class="g-icon">⚖️</div>
+      <div><h4>Lei Sansão — proteção animal no Brasil</h4><p>Penas de 2 a 5 anos: o que mudou e como funciona</p></div>
+      <span class="arrow">&rarr;</span>
+    </a>
   </div>
 
   <!-- PDF DOWNLOAD -->
@@ -307,6 +331,13 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
 <div class="donate-card">
   <h2>Escolha quanto contribuir</h2>
   <p class="subtitle">Qualquer valor faz a diferença!</p>
+
+  <!-- FREQUENCY -->
+  <div class="freq-tabs">
+    <button class="freq-tab active" onclick="selectFreq('once', this)">Doação única</button>
+    <button class="freq-tab freq-monthly" onclick="selectFreq('monthly', this)">Apoie todo mês</button>
+  </div>
+  <p class="freq-note" id="freqNote">Pix disponível apenas para doação única. Selecione cartão para mensal.</p>
 
   <!-- AMOUNTS -->
   <p class="amounts-label">Valores sugeridos</p>
@@ -408,6 +439,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
 <script>
 let selectedAmount = 49.90;
 let payMethod = 'pix';
+let donationFreq = 'once';
 const API_URL = location.origin + '/api/create-preference';
 
 function selectAmount(val, btn) {
@@ -428,11 +460,16 @@ function customInput() {
 }
 
 function selectMethod(method, btn) {
+  if (method === 'pix' && donationFreq === 'monthly') {
+    document.getElementById('freqNote').classList.add('show');
+    return;
+  }
   payMethod = method;
   document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('btnPix').style.display = method === 'pix' ? 'flex' : 'none';
   document.getElementById('btnCard').style.display = method === 'card' ? 'flex' : 'none';
+  document.getElementById('freqNote').classList.remove('show');
   updateDisplay();
 }
 
@@ -443,9 +480,33 @@ function toggleMore() {
   icon.textContent = el.classList.contains('show') ? '−' : '+';
 }
 
+function selectFreq(freq, btn) {
+  donationFreq = freq;
+  document.querySelectorAll('.freq-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  var note = document.getElementById('freqNote');
+  if (freq === 'monthly' && payMethod === 'pix') {
+    selectMethod('card', document.querySelectorAll('.pay-tab')[1]);
+    note.classList.add('show');
+  } else {
+    note.classList.remove('show');
+  }
+  updateDisplay();
+}
+
 function updateDisplay() {
   const amount = getAmount();
-  document.getElementById('displayAmount').textContent = 'R$ ' + amount.toFixed(2).replace('.', ',');
+  const suffix = donationFreq === 'monthly' ? '/mês' : '';
+  document.getElementById('displayAmount').textContent = 'R$ ' + amount.toFixed(2).replace('.', ',') + suffix;
+  var pixBtn = document.getElementById('btnPix');
+  var cardBtn = document.getElementById('btnCard');
+  if (donationFreq === 'monthly') {
+    pixBtn.innerHTML = '<span>📱</span> Gerar Pix';
+    cardBtn.innerHTML = '<span>💳</span> Assinar R$ ' + amount.toFixed(2).replace('.', ',') + '/mês';
+  } else {
+    pixBtn.innerHTML = '<span>📱</span> Gerar Pix';
+    cardBtn.innerHTML = '<span>💳</span> Pagar com Cartão';
+  }
 }
 
 function getAmount() {
@@ -539,7 +600,7 @@ function payCard() {
   fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ amount, method: 'card' })
+    body: JSON.stringify({ amount, method: 'card', recurring: donationFreq === 'monthly' })
   })
   .then(r => r.json())
   .then(data => {
@@ -547,7 +608,7 @@ function payCard() {
     else if (data.error) alert('Erro: ' + data.error);
   })
   .catch(() => alert('Erro de conexão. Tente novamente.'))
-  .finally(() => { btn.disabled = false; btn.innerHTML = '<span>💳</span> Pagar com Cartão'; });
+  .finally(() => { btn.disabled = false; updateDisplay(); });
 }
 
 // Status de retorno do Stripe

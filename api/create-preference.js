@@ -63,7 +63,7 @@ module.exports = async function handler(req, res) {
   const secretKey = process.env.STRIPE_SECRET_KEY;
   if (!secretKey) return res.status(500).json({ error: 'STRIPE_SECRET_KEY não configurado' });
 
-  const { amount, method } = req.body;
+  const { amount, method, recurring } = req.body;
   if (!amount || amount <= 0) return res.status(400).json({ error: 'Valor inválido' });
 
   const amountCents = Math.round(Number(amount) * 100);
@@ -100,17 +100,24 @@ module.exports = async function handler(req, res) {
     }
 
     // Cartão: Stripe Checkout Session
+    const isRecurring = recurring === true;
+    const checkoutMode = isRecurring ? 'subscription' : 'payment';
+    const priceData = {
+      currency: 'brl',
+      product_data: {
+        name: isRecurring ? 'Apoio Mensal - Projeto Patas Seguras' : 'Doação - Projeto Patas Seguras',
+        description: isRecurring
+          ? 'Apoio mensal de R$ ' + Number(amount).toFixed(2) + '/mês'
+          : 'Doação de R$ ' + Number(amount).toFixed(2)
+      },
+      unit_amount: amountCents
+    };
+    if (isRecurring) priceData.recurring = { interval: 'month' };
+
     const sessionResp = await stripeRequest('POST', '/checkout/sessions', {
-      mode: 'payment',
+      mode: checkoutMode,
       line_items: [{
-        price_data: {
-          currency: 'brl',
-          product_data: {
-            name: 'Doação - Projeto Patas Seguras',
-            description: 'Doação de R$ ' + Number(amount).toFixed(2)
-          },
-          unit_amount: amountCents
-        },
+        price_data: priceData,
         quantity: 1
       }],
       success_url: siteUrl + '?status=approved',
