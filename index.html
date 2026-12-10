@@ -147,13 +147,11 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
 .wpp-share-btn svg{width:20px;height:20px;fill:#fff}
 
 /* FREQUENCY TOGGLE */
-.freq-tabs{display:flex;gap:8px;margin-bottom:20px}
-.freq-tab{flex:1;padding:12px;border-radius:10px;text-align:center;cursor:pointer;font-weight:800;font-size:14px;border:2px solid #e0e0e0;background:var(--white);color:var(--text-light);transition:all .2s;font-family:inherit}
-.freq-tab:hover{border-color:var(--teal)}
-.freq-tab.active{border-color:var(--teal);background:var(--sage-light);color:var(--teal)}
-.freq-monthly.active{border-color:var(--orange);background:#FFF3E0;color:var(--orange)}
-.freq-note{font-size:12px;color:var(--orange);font-weight:700;text-align:center;margin:-12px 0 16px;display:none}
-.freq-note.show{display:block}
+.freq-toggle{display:flex;background:var(--cream);border-radius:10px;padding:4px;margin-bottom:16px}
+.freq-opt{flex:1;padding:10px 8px;border-radius:8px;text-align:center;cursor:pointer;font-weight:800;font-size:13px;border:none;background:transparent;color:var(--text-muted);transition:all .2s;font-family:inherit}
+.freq-opt.active{background:var(--white);color:var(--teal);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.freq-opt.monthly-active{color:var(--orange)}
+.freq-badge{display:inline-block;background:var(--orange);color:#fff;font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;margin-left:4px;vertical-align:middle}
 
 /* GUIDES SECTION */
 .guides-section{margin-bottom:36px}
@@ -332,15 +330,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
   <h2>Escolha quanto contribuir</h2>
   <p class="subtitle">Qualquer valor faz a diferença!</p>
 
-  <!-- FREQUENCY -->
-  <div class="freq-tabs">
-    <button class="freq-tab active" onclick="selectFreq('once', this)">Doação única</button>
-    <button class="freq-tab freq-monthly" onclick="selectFreq('monthly', this)">Apoie todo mês</button>
-  </div>
-  <p class="freq-note" id="freqNote">Pix disponível apenas para doação única. Selecione cartão para mensal.</p>
-
-  <!-- AMOUNTS -->
-  <p class="amounts-label">Valores sugeridos</p>
+  <!-- 1. AMOUNTS FIRST -->
   <div class="amounts-grid">
     <button class="amount-btn" onclick="selectAmount(9.90, this)">R$ 9,90</button>
     <button class="amount-btn" onclick="selectAmount(29.90, this)">R$ 29,90</button>
@@ -354,27 +344,31 @@ body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(-
     <button class="amount-btn" onclick="selectAmount(109.90, this)">R$ 109,90</button>
     <button class="amount-btn" onclick="selectAmount(299.90, this)">R$ 299,90</button>
   </div>
-
   <input type="number" class="custom-input" id="customAmount" placeholder="Ou digite outro valor (R$)" min="1" step="0.01" oninput="customInput()">
 
-  <!-- PAYMENT METHOD -->
-  <p class="payment-label">Forma de pagamento</p>
-  <div class="pay-tabs">
+  <!-- 2. FREQUENCY -->
+  <div class="freq-toggle">
+    <button class="freq-opt active" onclick="selectFreq('once', this)">Doar uma vez</button>
+    <button class="freq-opt" onclick="selectFreq('monthly', this)">Todo mês <span class="freq-badge">Popular</span></button>
+  </div>
+
+  <!-- 3. SELECTED DISPLAY -->
+  <div class="selected-display">
+    <span class="label" id="displayLabel">Valor selecionado</span>
+    <span class="value" id="displayAmount">R$ 49,90</span>
+  </div>
+
+  <!-- 4. PAYMENT METHOD -->
+  <div class="pay-tabs" id="payTabs">
     <button class="pay-tab active" onclick="selectMethod('pix', this)">
       <span class="tab-icon">📱</span> Pix
     </button>
     <button class="pay-tab" onclick="selectMethod('card', this)">
-      <span class="tab-icon">💳</span> Cartão de crédito
+      <span class="tab-icon">💳</span> Cartão
     </button>
   </div>
 
-  <!-- SELECTED DISPLAY -->
-  <div class="selected-display">
-    <span class="label">Valor selecionado</span>
-    <span class="value" id="displayAmount">R$ 49,90</span>
-  </div>
-
-  <!-- PAY BUTTONS -->
+  <!-- 5. PAY BUTTON -->
   <div id="payButtons">
     <button class="pay-btn pay-btn-pix" id="btnPix" onclick="generatePix()">
       <span>📱</span> Gerar Pix
@@ -460,16 +454,11 @@ function customInput() {
 }
 
 function selectMethod(method, btn) {
-  if (method === 'pix' && donationFreq === 'monthly') {
-    document.getElementById('freqNote').classList.add('show');
-    return;
-  }
   payMethod = method;
   document.querySelectorAll('.pay-tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('btnPix').style.display = method === 'pix' ? 'flex' : 'none';
   document.getElementById('btnCard').style.display = method === 'card' ? 'flex' : 'none';
-  document.getElementById('freqNote').classList.remove('show');
   updateDisplay();
 }
 
@@ -482,30 +471,39 @@ function toggleMore() {
 
 function selectFreq(freq, btn) {
   donationFreq = freq;
-  document.querySelectorAll('.freq-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.freq-opt').forEach(t => { t.classList.remove('active'); t.classList.remove('monthly-active'); });
   btn.classList.add('active');
-  var note = document.getElementById('freqNote');
-  if (freq === 'monthly' && payMethod === 'pix') {
-    selectMethod('card', document.querySelectorAll('.pay-tab')[1]);
-    note.classList.add('show');
+  if (freq === 'monthly') btn.classList.add('monthly-active');
+
+  var tabs = document.querySelectorAll('.pay-tab');
+  if (freq === 'monthly') {
+    tabs[0].style.display = 'none';
+    if (payMethod === 'pix') {
+      payMethod = 'card';
+      tabs.forEach(t => t.classList.remove('active'));
+      tabs[1].classList.add('active');
+      document.getElementById('btnPix').style.display = 'none';
+      document.getElementById('btnCard').style.display = 'flex';
+    }
   } else {
-    note.classList.remove('show');
+    tabs[0].style.display = 'flex';
   }
   updateDisplay();
 }
 
 function updateDisplay() {
   const amount = getAmount();
-  const suffix = donationFreq === 'monthly' ? '/mês' : '';
-  document.getElementById('displayAmount').textContent = 'R$ ' + amount.toFixed(2).replace('.', ',') + suffix;
-  var pixBtn = document.getElementById('btnPix');
-  var cardBtn = document.getElementById('btnCard');
-  if (donationFreq === 'monthly') {
-    pixBtn.innerHTML = '<span>📱</span> Gerar Pix';
-    cardBtn.innerHTML = '<span>💳</span> Assinar R$ ' + amount.toFixed(2).replace('.', ',') + '/mês';
+  const isMonthly = donationFreq === 'monthly';
+  const formatted = 'R$ ' + amount.toFixed(2).replace('.', ',');
+
+  document.getElementById('displayAmount').textContent = formatted + (isMonthly ? '/mês' : '');
+  document.getElementById('displayLabel').textContent = isMonthly ? 'Apoio mensal' : 'Valor selecionado';
+
+  var btnCard = document.getElementById('btnCard');
+  if (isMonthly) {
+    btnCard.innerHTML = '<span>💳</span> Assinar ' + formatted + '/mês';
   } else {
-    pixBtn.innerHTML = '<span>📱</span> Gerar Pix';
-    cardBtn.innerHTML = '<span>💳</span> Pagar com Cartão';
+    btnCard.innerHTML = '<span>💳</span> Pagar com Cartão';
   }
 }
 
