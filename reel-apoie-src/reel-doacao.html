@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:600;src:url(inter1.ttf)}
+@font-face{font-family:Inter;font-weight:800;src:url(inter2.ttf)}
+@font-face{font-family:Inter;font-weight:900;src:url(inter3.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Inter;background:#1a3a38;position:relative}
+.s{position:absolute;inset:0;overflow:hidden;display:none}
+.cream{background:#F8F6F1;color:#1a3a38}.dark{background:#1a3a38;color:#fff}.teal{background:#2B5B59;color:#fff}.orange-bg{background:#E58B3F;color:#fff}
+.c{position:absolute;left:80px;right:80px;top:290px}
+h1{font-weight:900;font-size:112px;line-height:1.05;letter-spacing:-4px}
+h2{font-weight:900;font-size:82px;line-height:1.1;letter-spacing:-2.5px}
+p{font-weight:600;font-size:46px;line-height:1.35}
+.o{color:#F0A964}.cream .o{color:#D06F22}
+.big{font-weight:900;font-size:260px;line-height:.92;letter-spacing:-12px;color:#F0A964}
+.pet{position:absolute;left:0;bottom:0;width:1080px;height:800px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%)}
+.pet img{position:absolute;left:0;top:0;height:800px;transform-origin:40% 60%}
+.url{background:#E58B3F;color:#1a3a38;font-weight:900;font-size:46px;letter-spacing:-1px;border-radius:28px;padding:36px 0;text-align:center;margin-top:40px}
+.logo{display:flex;align-items:center;gap:20px;font-weight:900;font-size:42px;margin-bottom:36px}
+.logo svg{width:76px}
+.impact{margin-top:30px}
+.impact-row{display:flex;align-items:center;gap:24px;margin-bottom:28px;font-weight:800;font-size:50px;line-height:1.2}
+.impact-val{font-weight:900;font-size:66px;color:#F0A964;min-width:200px}
+.impact-txt{font-weight:600;font-size:44px;opacity:.92}
+.bar{position:absolute;left:0;right:0;bottom:0;height:180px;background:#E58B3F;display:flex;align-items:center;justify-content:center}
+.bar-txt{font-weight:900;font-size:52px;color:#1a3a38;letter-spacing:-1px}
+.paw-grid{position:absolute;left:60px;right:60px;top:1200px;display:grid;grid-template-columns:repeat(8,1fr);gap:22px}
+.paw-grid svg{width:100%}
+.pulse{animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+</style></head><body>
+
+<!-- CENA 1: GANCHO — 0 a 3s -->
+<section class="s dark" data-a="0" data-b="3">
+<div class="c">
+<div class="big" data-in="0" id="n1">30</div>
+<h2 data-in=".4">milhões de animais</h2>
+<h2 class="o" data-in=".8">abandonados no Brasil.</h2>
+</div>
+<div class="paw-grid" id="paws1"></div>
+<div class="bar" data-in="1.5"><span class="bar-txt">Eles precisam de você.</span></div>
+</section>
+
+<!-- CENA 2: PROBLEMA — 3 a 6.5s -->
+<section class="s teal" data-a="3" data-b="6.5">
+<div class="c">
+<h1 data-in=".1">Muitos sofrem</h1>
+<h1 class="o" data-in=".8" style="margin-top:30px">porque ninguém sabe como ajudar.</h1>
+<p data-in="1.5" style="margin-top:50px;font-size:42px;opacity:.85">Falta informação. Falta orientação. Falta apoio.</p>
+</div>
+<img data-in="0.6" src="abandono.jpg" style="position:absolute;left:80px;top:1080px;width:920px;border-radius:36px;opacity:.7">
+</section>
+
+<!-- CENA 3: SOLUÇÃO — 6.5 a 10s -->
+<section class="s cream" data-a="6.5" data-b="10">
+<div class="c">
+<h2 data-in=".1" style="color:#2B5B59">O Projeto Patas Seguras</h2>
+<h2 data-in=".5" style="margin-top:20px"><span class="o">ensina e orienta,</span></h2>
+<h2 data-in=".9" style="margin-top:20px;color:#2B5B59">de graça.</h2>
+<p data-in="1.3" style="margin-top:40px;color:#555">Guias de denúncia, adoção responsável e proteção animal para todos.</p>
+</div>
+<div style="position:absolute;left:80px;right:80px;top:1100px;display:flex;gap:20px;justify-content:center">
+<img class="card-sm" src="cart-01.jpg" data-in="1.5" style="width:280px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.15)">
+<img class="card-sm" src="cart-04.jpg" data-in="1.7" style="width:280px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.15)">
+<img class="card-sm" src="cart-09.jpg" data-in="1.9" style="width:280px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.15)">
+</div>
+</section>
+
+<!-- CENA 4: IMPACTO — 10 a 13s -->
+<section class="s dark" data-a="10" data-b="13">
+<div class="c">
+<h2 data-in=".1">Sua doação<br><span class="o">faz a diferença:</span></h2>
+<div class="impact">
+<div class="impact-row" data-in=".7"><span class="impact-val">R$ 10</span><span class="impact-txt">→ Guias de proteção</span></div>
+<div class="impact-row" data-in="1.0"><span class="impact-val">R$ 25</span><span class="impact-txt">→ Alcance para milhares</span></div>
+<div class="impact-row" data-in="1.3"><span class="impact-val">R$ 50</span><span class="impact-txt">→ Mais vidas protegidas</span></div>
+</div>
+</div>
+<div id="heart-big" style="position:absolute;left:300px;top:1200px;width:480px;text-align:center">
+<svg viewBox="0 0 120 110"><path d="M60 100C60 100 10 65 10 35C10 15 30 5 45 20L60 38L75 20C90 5 110 15 110 35C110 65 60 100 60 100Z" fill="#F0A964"/></svg>
+</div>
+</section>
+
+<!-- CENA 5: CTA — 13 a 16.5s -->
+<section class="s cream" data-a="13" data-b="16.5">
+<div class="c">
+<div class="logo" data-in=".1">
+<svg viewBox="0 0 60 62"><g fill="#2B5B59"><circle cx="21" cy="9" r="7"/><circle cx="39" cy="9" r="7"/><circle cx="9" cy="23" r="5.5"/><circle cx="51" cy="23" r="5.5"/><path d="M30 56C21 54 12 47 12 38C12 32 16 28 21 30C25 31.5 27 29 30 29C33 29 35 31.5 39 30C44 28 48 32 48 38C48 47 39 54 30 56Z"/></g><path fill="#E58B3F" d="M30 50C30 50 21.5 42.5 21.5 37.5C21.5 34 24.5 32 27 34.5L30 38L33 34.5C35.5 32 38.5 34 38.5 37.5C38.5 42.5 30 50 30 50Z"/></svg>
+Projeto Patas Seguras
+</div>
+<h1 data-in=".2" style="font-size:106px"><span class="o">Doe agora.</span></h1>
+<p data-in=".6" style="margin-top:24px;font-size:44px">Pix ou cartão. Qualquer valor ajuda.</p>
+<div class="url" data-in=".9" id="url">projeto-patas-seguras.online</div>
+<p data-in="1.2" style="margin-top:40px;text-align:center;font-weight:800;font-size:52px;color:#2B5B59">Clique no link abaixo ↓</p>
+</div>
+<div class="pet"><img src="../banner.jpg"></div>
+<div id="seta" style="position:absolute;left:430px;top:1240px;width:220px;text-align:center">
+<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#2B5B59"/><path d="M50 24V74M28 53L50 75L72 53" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</section>
+
+<script>
+const paw='<svg viewBox="0 0 60 62" fill="#F0A964"><circle cx="21" cy="9" r="7"/><circle cx="39" cy="9" r="7"/><circle cx="9" cy="23" r="5.5"/><circle cx="51" cy="23" r="5.5"/><path d="M30 56C21 54 12 47 12 38C12 32 16 28 21 30C25 31.5 27 29 30 29C33 29 35 31.5 39 30C44 28 48 32 48 38C48 47 39 54 30 56Z"/></svg>';
+paws1.innerHTML=paw.repeat(24);
+
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>1-Math.pow(1-cl(x),4);
+
+window.render=t=>{
+document.querySelectorAll('.s').forEach(s=>{
+const a=+s.dataset.a,b=+s.dataset.b,l=t-a,on=t>=a&&t<b+.35;
+s.style.display=on?'block':'none';
+if(!on)return;
+
+s.style.clipPath=a?`inset(${(1-ez(l/.45))*100}% 0 0 0)`:'none';
+
+s.querySelectorAll('[data-in]').forEach(e=>{
+const k=ez((l-e.dataset.in)/.6);
+e.style.opacity=k;
+e.style.transform=`translateY(${(1-k)*60}px)`;
+});
+
+s.querySelectorAll('.pet img').forEach(e=>e.style.transform=`scale(${1+.015*l})`);
+
+if(s.contains(n1)){
+n1.textContent=Math.round(30*ez((l-.1)/1.0));
+[...paws1.children].forEach((d,i)=>d.style.opacity=cl((l-.3-i*.06)/.2));
+}
+
+const bar=s.querySelector('.bar');
+if(bar){const bi=+bar.dataset.in||1.5;const k=ez((l-bi)/.5);bar.style.transform=`translateY(${(1-k)*100}%)`}
+
+s.querySelectorAll('.card-sm').forEach(e=>{
+const k=ez((l-(+e.dataset.in||0))/.6);
+e.style.opacity=k;
+e.style.transform=`translateY(${(1-k)*80}px) scale(${.9+.1*k})`;
+});
+
+const hb=document.getElementById('heart-big');
+if(s.contains(hb)){
+const k=ez((l-1.5)/.6);
+hb.style.opacity=k;
+const sc=1+.06*Math.sin(l*3);
+hb.style.transform=`scale(${sc*k})`;
+}
+
+if(s.contains(seta)){
+seta.style.opacity=ez((l-.8)/.5);
+seta.style.transform=`translateY(${24*Math.abs(Math.sin(l*Math.PI*1.2))}px)`;
+}
+});
+};
+render(0);
+</script>
+</body></html>
