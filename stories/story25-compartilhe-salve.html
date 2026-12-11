@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;font-family:Inter,sans-serif;background:#2B5B59;overflow:hidden;position:relative;color:#fff}
+.top-bar{position:absolute;top:0;left:0;right:0;height:220px;background:#1a3a38;display:flex;align-items:center;justify-content:center;gap:18px}
+.top-bar svg{width:60px}
+.top-bar span{font-weight:900;font-size:38px;color:#F0A964;letter-spacing:-1px}
+.content{position:absolute;left:80px;right:80px;top:280px;text-align:center}
+h1{font-weight:900;font-size:84px;line-height:1.06;letter-spacing:-3px}
+h1 .o{color:#F0A964}
+.desc{font-weight:600;font-size:40px;line-height:1.35;margin-top:28px;opacity:.85}
+.stats{margin-top:44px;display:flex;gap:26px;justify-content:center}
+.stat{background:rgba(255,255,255,.1);border-radius:22px;padding:30px 18px;flex:1;text-align:center}
+.stat-num{font-weight:900;font-size:60px;color:#F0A964;letter-spacing:-2px}
+.stat-label{font-weight:600;font-size:28px;margin-top:6px;opacity:.8}
+.actions{margin-top:44px;text-align:left}
+.action{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.action-icon{width:64px;height:64px;min-width:64px;background:#E58B3F;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.action-icon svg{width:30px;height:30px}
+.action-text{font-weight:700;font-size:36px;line-height:1.25}
+.action-text small{font-weight:600;font-size:28px;opacity:.7;display:block;margin-top:3px}
+.bottom{position:absolute;left:80px;right:80px;bottom:370px;text-align:center}
+.cta{background:#F0A964;color:#1a3a38;font-weight:900;font-size:44px;padding:32px;border-radius:26px;letter-spacing:-1px}
+.sub{font-weight:600;font-size:32px;margin-top:18px;opacity:.6}
+.paws{position:absolute;bottom:200px;left:0;right:0;display:flex;justify-content:center;gap:40px;opacity:.12}
+.paws svg{width:80px}
+</style></head><body>
+<div class="top-bar">
+<svg viewBox="0 0 60 62"><g fill="#F0A964"><circle cx="21" cy="9" r="7"/><circle cx="39" cy="9" r="7"/><circle cx="9" cy="23" r="5.5"/><circle cx="51" cy="23" r="5.5"/><path d="M30 56C21 54 12 47 12 38C12 32 16 28 21 30C25 31.5 27 29 30 29C33 29 35 31.5 39 30C44 28 48 32 48 38C48 47 39 54 30 56Z"/></g><path fill="#fff" d="M30 50C30 50 21.5 42.5 21.5 37.5C21.5 34 24.5 32 27 34.5L30 38L33 34.5C35.5 32 38.5 34 38.5 37.5C38.5 42.5 30 50 30 50Z"/></svg>
+<span>@projetopatasseguras</span>
+</div>
+
+<div class="content">
+<h1>Compartilhar<br><span class="o">salva vidas.</span></h1>
+<p class="desc">Informação é a arma mais poderosa contra maus-tratos.</p>
+
+<div class="stats">
+<div class="stat">
+<div class="stat-num">30M</div>
+<div class="stat-label">animais<br>abandonados</div>
+</div>
+<div class="stat">
+<div class="stat-num">70%</div>
+<div class="stat-label">das pessoas não<br>sabem denunciar</div>
+</div>
+</div>
+
+<div class="actions">
+<div class="action">
+<div class="action-icon"><svg viewBox="0 0 24 24" fill="#1a3a38"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></div>
+<span class="action-text">Compartilhe nossos posts<small>Cada share alcança 5 novas pessoas</small></span>
+</div>
+<div class="action">
+<div class="action-icon"><svg viewBox="0 0 24 24" fill="#1a3a38"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+<span class="action-text">Siga @projetopatasseguras<small>Receba conteúdo de proteção animal</small></span>
+</div>
+<div class="action">
+<div class="action-icon"><svg viewBox="0 0 24 24" fill="#1a3a38"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+<span class="action-text">Doe qualquer valor<small>Pix ou cartão pelo link na bio</small></span>
+</div>
+</div>
+</div>
+
+<div class="bottom">
+<div class="cta">Reposte este story</div>
+<p class="sub">Juntos protegemos mais vidas</p>
+</div>
+</body></html>
